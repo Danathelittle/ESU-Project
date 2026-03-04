@@ -1,0 +1,24 @@
+# 1. The Name of your pipeline
+name: DevOps_Inspector
+
+# 2. The Trigger: When should the robot wake up?
+on: [push]
+
+# 3. The Work: What should the robot actually do?
+jobs:
+  build-and-test:
+    # Use a fresh Ubuntu Linux virtual machine
+    runs-on: ubuntu-latest 
+
+    # The specific steps the robot follows
+    steps:
+      # STEP A: The robot needs to "download" your code to look at it
+      - name: Checkout my code
+        uses: actions/checkout@v4
+
+      # STEP B: Run a command to prove it's working
+      - name: Run a health check
+        run: |
+          echo "Robot status: ONLINE"
+          echo "Checking files in the repo..."
+          ls -R
